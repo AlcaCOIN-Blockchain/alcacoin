@@ -2,6 +2,12 @@
 
 Mine AlcaCOIN cryptocurrency using Proof of Work (PoW) algorithm.
 
+## Official Server
+
+```
+https://threats-citizens-grateful-attachments.trycloudflare.com
+```
+
 ## Requirements
 
 - Python 3.8+
@@ -21,19 +27,11 @@ cd alcacoin
 pip install -r requirements.txt
 ```
 
-### 3. Start Miner
-
-**IMPORTANT**: Always run from inside the `alcacoin` folder!
+### 3. Start Mining
 
 ```bash
-# Make sure you're in the alcacoin directory
-cd alcacoin
-
-# Then run the miner
-python miner/pow_miner.py --server http://SERVER_URL
+python miner/pow_miner.py --server https://threats-citizens-grateful-attachments.trycloudflare.com
 ```
-
-⚠️ **Common Error**: If you get `ModuleNotFoundError: No module named 'consensus.poh'`, make sure you're running from inside the `alcacoin` folder, not from outside.
 
 ### 4. Wallet Setup
 When you run the miner for the first time, you'll be prompted to:
@@ -53,7 +51,7 @@ After wallet setup, type `start` to begin mining!
 ## Example Session
 
 ```
-$ python miner/pow_miner.py --server http://localhost:8080
+$ python miner/pow_miner.py --server https://threats-citizens-grateful-attachments.trycloudflare.com
 
 🔐 WALLET SETUP
 ============================================================
