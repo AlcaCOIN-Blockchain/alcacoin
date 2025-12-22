@@ -2,11 +2,13 @@
 
 Mine AlcaCOIN cryptocurrency using Proof of Work (PoW) algorithm.
 
-## Official Server
+## Server URL
 
-```
-https://threats-citizens-grateful-attachments.trycloudflare.com
-```
+🔔 **Check our Discord server for the latest mining server URL!**
+
+Server URL is announced automatically when the server is online.
+
+Join Discord: [AlcaCOIN Community](https://discord.gg/your-invite-link)
 
 ## Requirements
 
@@ -29,8 +31,9 @@ pip install -r requirements.txt
 
 ### 3. Start Mining
 
+Get the server URL from Discord, then run:
 ```bash
-python miner/pow_miner.py --server https://threats-citizens-grateful-attachments.trycloudflare.com
+python miner/pow_miner.py --server <SERVER_URL_FROM_DISCORD>
 ```
 
 ### 4. Wallet Setup
@@ -51,7 +54,7 @@ After wallet setup, type `start` to begin mining!
 ## Example Session
 
 ```
-$ python miner/pow_miner.py --server https://threats-citizens-grateful-attachments.trycloudflare.com
+$ python miner/pow_miner.py --server https://your-server-url-from-discord.trycloudflare.com
 
 🔐 WALLET SETUP
 ============================================================
