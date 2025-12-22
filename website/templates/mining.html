@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mining AlcaCOIN - Complete Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #000; --bg-card: #111; --bg-code: #0a0a0a;
+            --text: #fff; --text-secondary: #a1a1aa; --text-muted: #71717a;
+            --primary: #14F195; --secondary: #9945FF; --accent: #00D1FF;
+            --gradient: linear-gradient(90deg, #14F195, #9945FF, #00D1FF);
+            --border: rgba(255,255,255,0.06);
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); padding-top: 60px; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        
+        .hero { padding: 100px 0 80px; text-align: center; position: relative; overflow: hidden; }
+        .hero-badge { display: inline-block; padding: 8px 16px; background: rgba(20,241,149,0.1); border: 1px solid rgba(20,241,149,0.2); border-radius: 50px; font-size: 13px; color: var(--primary); margin-bottom: 24px; }
+        .hero h1 { font-size: 56px; font-weight: 800; margin-bottom: 20px; }
+        .hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 20px; color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+        
+        .section { padding: 80px 0; }
+        .section-dark { background: #0a0a0a; }
+        .section-title { font-size: 32px; font-weight: 700; margin-bottom: 16px; }
+        .section-subtitle { color: var(--text-secondary); font-size: 16px; margin-bottom: 40px; }
+        .btn-primary { background: var(--primary); color: #000; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    </style>
+</head>
+<body>
+    {% include 'components/navbar.html' %}
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">⛏️ <span data-i18n="mining.guide">Mining Guide</span></div>
+            <h1><span data-i18n="mining.heroTitle">Mining</span> <span>AlcaCOIN</span></h1>
+            <p data-i18n="mining.heroDesc">Complete guide to mining ALCA using your computer. Earn rewards by contributing to network security.</p>
+        </div>
+        <img src="/logo/logo3d2.png" style="position:absolute;top:15%;right:5%;width:150px;opacity:0.8;animation:floatCoin 8s ease-in-out infinite;" alt="">
+        <img src="/logo/logo3d2.png" style="position:absolute;top:60%;right:10%;width:100px;opacity:0.6;animation:floatCoin 10s ease-in-out infinite;animation-delay:-3s;" alt="">
+    </section>
+    <style>@keyframes floatCoin { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-20px) rotate(5deg);} }</style>
+
+<style>
+    .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 60px; }
+    .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
+    .info-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .info-card .value { font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .info-card .label { font-size: 13px; color: var(--text-muted); }
+    
+    .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .step-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; }
+    .step-num { width: 48px; height: 48px; background: var(--gradient); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; font-size: 20px; margin-bottom: 20px; }
+    .step-card h3 { font-size: 20px; margin-bottom: 12px; }
+    .step-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; margin-bottom: 16px; }
+    
+    .code-block { background: var(--bg-code); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 16px 0; }
+    .code-header { padding: 12px 16px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .code-header span { font-size: 13px; color: var(--text-muted); }
+    .code-copy { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 14px; }
+    .code-copy:hover { color: var(--primary); }
+    .code-body { padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--primary); overflow-x: auto; white-space: pre; }
+    
+    .reward-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    .reward-table th, .reward-table td { padding: 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .reward-table th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .reward-table td { font-size: 15px; }
+    .reward-table tr:hover { background: rgba(255,255,255,0.02); }
+    
+    .requirements-list { list-style: none; }
+    .requirements-list li { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .requirements-list li:last-child { border-bottom: none; }
+    .requirements-list i { color: var(--primary); margin-top: 4px; }
+    .requirements-list strong { display: block; margin-bottom: 4px; }
+    .requirements-list span { color: var(--text-secondary); font-size: 14px; }
+    
+    .warning-box { background: rgba(255,193,7,0.1); border: 1px solid rgba(255,193,7,0.3); border-radius: 12px; padding: 20px; margin: 24px 0; display: flex; gap: 16px; align-items: flex-start; }
+    .warning-box i { color: #ffc107; font-size: 20px; margin-top: 2px; }
+    .warning-box p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+    
+    .tip-box { background: rgba(20,241,149,0.1); border: 1px solid rgba(20,241,149,0.3); border-radius: 12px; padding: 20px; margin: 24px 0; display: flex; gap: 16px; align-items: flex-start; }
+    .tip-box i { color: var(--primary); font-size: 20px; margin-top: 2px; }
+    .tip-box p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+    
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-question { padding: 24px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 500; }
+    .faq-question i { color: var(--text-muted); transition: transform 0.3s; }
+    .faq-answer { padding: 0 0 24px; color: var(--text-secondary); line-height: 1.8; display: none; }
+    .faq-item.active .faq-answer { display: block; }
+    .faq-item.active .faq-question i { transform: rotate(180deg); }
+    
+    .feature-highlight { background: linear-gradient(135deg, rgba(20,241,149,0.1), rgba(153,69,255,0.1)); border: 1px solid rgba(20,241,149,0.2); border-radius: 16px; padding: 24px; margin: 24px 0; }
+    .feature-highlight h4 { color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .feature-highlight ul { list-style: none; }
+    .feature-highlight li { padding: 8px 0; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .feature-highlight li i { color: var(--primary); font-size: 12px; }
+    
+    @media (max-width: 900px) { 
+        .info-grid { grid-template-columns: repeat(2, 1fr); }
+        .steps-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+        .hero h1 { font-size: 36px; }
+    }
+</style>
+
+    <!-- Mining Info -->
+    <section class="section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">💰</div>
+                    <div class="value">10 ALCA</div>
+                    <div class="label" data-i18n="mining.currentReward">Current Block Reward</div>
+                </div>
+                <div class="info-card">
+                    <div class="icon">⏱️</div>
+                    <div class="value">~60s</div>
+                    <div class="label" data-i18n="mining.blockTime">Target Block Time</div>
+                </div>
+                <div class="info-card">
+                    <div class="icon">📉</div>
+                    <div class="value">1,050,000</div>
+                    <div class="label" data-i18n="mining.halvingInterval">Halving Interval</div>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🔐</div>
+                    <div class="value">SHA3-256</div>
+                    <div class="label" data-i18n="mining.hashAlgorithm">Hash Algorithm</div>
+                </div>
+            </div>
+            
+            <h2 class="section-title" data-i18n="mining.requirements">Mining Requirements</h2>
+            <p class="section-subtitle" data-i18n="mining.requirementsDesc">What you need to start mining AlcaCOIN</p>
+            
+            <ul class="requirements-list">
+                <li>
+                    <i class="fas fa-check"></i>
+                    <div>
+                        <strong>Python 3.8+</strong>
+                        <span>AlcaCOIN miner is written in Python. Make sure Python is installed on your computer.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-check"></i>
+                    <div>
+                        <strong>CPU (2+ cores recommended)</strong>
+                        <span>Mining uses CPU. More cores = higher hashrate. GPU mining not yet supported.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-check"></i>
+                    <div>
+                        <strong>RAM Minimum 4GB</strong>
+                        <span>8GB or more recommended for optimal performance.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-check"></i>
+                    <div>
+                        <strong>Stable Internet Connection</strong>
+                        <span>For P2P network sync and block submission.</span>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="feature-highlight">
+                <h4><i class="fas fa-magic"></i> Auto Wallet Setup</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Wallet is created automatically when you first run the miner</li>
+                    <li><i class="fas fa-check"></i> Choose a unique name (registered on-chain)</li>
+                    <li><i class="fas fa-check"></i> 12-word seed phrase generated for backup</li>
+                    <li><i class="fas fa-check"></i> No need to create wallet separately!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step by Step -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title" data-i18n="mining.howToMine">How to Mine AlcaCOIN</h2>
+            <p class="section-subtitle" data-i18n="mining.howToMineDesc">Just 3 simple steps to start mining!</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Clone Repository</h3>
+                    <p>Download AlcaCOIN source code from GitHub:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="code-copy" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <div class="code-body">git clone https://github.com/AlcaCOIN-Blockchain/alcacoin.git
+cd alcacoin</div>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Install Dependencies</h3>
+                    <p>Install all required libraries:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="code-copy" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <div class="code-body">pip install -r requirements.txt</div>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>Start Mining!</h3>
+                    <p>Run the miner - wallet will be created automatically:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="code-copy" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <div class="code-body">python run_miner.py</div>
+                    </div>
+                    <div class="tip-box">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>First time? You'll be asked to enter a <strong>wallet name</strong> (unique, 3-20 chars) and <strong>password</strong>. Your name will be registered on the blockchain!</p>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-num">✓</div>
+                    <h3>That's It!</h3>
+                    <p>Mining starts automatically after wallet setup. You'll see:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Mining Output</span>
+                        </div>
+                        <div class="code-body" style="color:var(--text-secondary);">[P2P] Connected to 3 peers
+[Sync] Height: 13502 | Synced!
+[Miner] Block 13503 | Diff: 4 | Rate: 125.5 KH/s
+<span style="color:var(--primary);">[Miner] ✓ Block 13503 mined! Reward: 10 ALCA</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mining Options -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Mining Options</h2>
+            <p class="section-subtitle">Advanced options for experienced miners</p>
+            
+            <div class="code-block" style="max-width:800px;">
+                <div class="code-header">
+                    <span>Command Line Options</span>
+                </div>
+                <div class="code-body" style="color:var(--text-secondary);">
+<span style="color:var(--primary);">python run_miner.py</span>                    # Basic mining (recommended)
+<span style="color:var(--primary);">python run_miner.py --threads 4</span>        # Use 4 CPU threads
+<span style="color:var(--primary);">python run_miner.py --node IP:26260</span>    # Connect to specific node
+<span style="color:var(--primary);">python run_miner.py --help</span>             # Show all options</div>
+            </div>
+            
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p><strong>Important:</strong> Save your <strong>12-word seed phrase</strong> when creating wallet! This is the only way to recover your wallet if you lose access.</p>
+            </div>
+            
+            <h3 style="margin-top:40px;margin-bottom:16px;">Wallet Name System</h3>
+            <p style="color:var(--text-secondary);margin-bottom:24px;">Your miner name is registered on the blockchain:</p>
+            
+            <ul class="requirements-list">
+                <li>
+                    <i class="fas fa-fingerprint"></i>
+                    <div>
+                        <strong>Unique Names</strong>
+                        <span>Each name can only be used once across the entire network. First come, first served!</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-link"></i>
+                    <div>
+                        <strong>On-Chain Registration</strong>
+                        <span>Your name is stored in the block header when you mine a block - permanent and immutable.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-exchange-alt"></i>
+                    <div>
+                        <strong>Name Change Available</strong>
+                        <span>Want to change your name? Pay 5 ALCA fee (burned). Go to <a href="/wallet" style="color:var(--primary);">Wallet page</a> to change.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Reward Schedule -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title" data-i18n="mining.rewardSchedule">Mining Reward Schedule</h2>
+            <p class="section-subtitle" data-i18n="mining.rewardScheduleDesc">Block reward halves every 1,050,000 blocks</p>
+            
+            <table class="reward-table">
+                <thead>
+                    <tr>
+                        <th>Era</th>
+                        <th>Block Range</th>
+                        <th>Reward per Block</th>
+                        <th>Total Supply Era</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span style="color:var(--primary);">Era 1 (Current)</span></td>
+                        <td>0 - 1,049,999</td>
+                        <td>10 ALCA</td>
+                        <td>10,500,000 ALCA</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color:var(--secondary);">Era 2</span></td>
+                        <td>1,050,000 - 2,099,999</td>
+                        <td>5 ALCA</td>
+                        <td>5,250,000 ALCA</td>
+                    </tr>
+                    <tr>
+                        <td><span style="color:var(--accent);">Era 3</span></td>
+                        <td>2,100,000 - 3,149,999</td>
+                        <td>2.5 ALCA</td>
+                        <td>2,625,000 ALCA</td>
+                    </tr>
+                    <tr>
+                        <td>Era 4</td>
+                        <td>3,150,000 - 4,199,999</td>
+                        <td>1.25 ALCA</td>
+                        <td>1,312,500 ALCA</td>
+                    </tr>
+                    <tr>
+                        <td>Era 5+</td>
+                        <td>4,200,000+</td>
+                        <td>Continues halving 50%</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="tip-box" style="margin-top:32px;">
+                <i class="fas fa-info-circle"></i>
+                <p><strong>Total Supply:</strong> AlcaCOIN has a maximum supply of 33,978,310 ALCA (21 million × Golden Ratio φ). This supply is fixed and will never increase.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="mining.faq">Mining FAQ</h2>
+            <p class="section-subtitle" data-i18n="mining.faqDesc">Frequently asked questions about mining AlcaCOIN</p>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        <span>Do I need to create a wallet first?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        No! The miner automatically creates a wallet for you on first run. Just choose a unique name and password, and you're ready to mine. Your wallet address and seed phrase will be generated automatically.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        <span>What if my chosen name is already taken?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Names are first-come-first-served. If your name is taken, you'll be asked to choose a different one. Names are registered on-chain when you mine your first block, making them permanent and unique across the network.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        <span data-i18n="mining.faq2q">How long does it take to mine 1 block?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-i18n="mining.faq2a">
+                        Target block time is 60 seconds. However, actual time depends on network difficulty and your hashrate. With current low difficulty, blocks can be found faster. Difficulty automatically adjusts to maintain ~60 second average.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        <span>Can I mine on multiple computers?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can run the miner on multiple computers. Each computer can use the same wallet by importing your seed phrase, or you can create separate wallets with different names for each machine.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        <span>How do I check my mining balance?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        You can check your balance in several ways: 1) Visit the <a href="/wallet" style="color:var(--primary);">Wallet page</a> and import your wallet, 2) Check the <a href="/accounts" style="color:var(--primary);">Explorer</a> and search your address, or 3) The miner shows your balance when you mine a block.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        <span>Can I change my wallet name later?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can change your name by paying a 5 ALCA fee (which is burned). Go to the <a href="/wallet" style="color:var(--primary);">Wallet page</a>, import your wallet, and click the edit button next to your name.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="text-align:center;padding:100px 0;">
+        <div class="container">
+            <h2 style="font-size:40px;font-weight:700;margin-bottom:16px;" data-i18n="mining.readyToMine">Ready to Mine?</h2>
+            <p style="color:var(--text-secondary);font-size:18px;margin-bottom:32px;" data-i18n="mining.readyToMineDesc">Start mining AlcaCOIN now and earn rewards!</p>
+            <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                <a href="https://github.com/AlcaCOIN-Blockchain/alcacoin" class="btn-primary" style="padding:14px 28px;border-radius:12px;font-size:16px;"><i class="fab fa-github"></i> <span data-i18n="mining.downloadMiner">Download Miner</span></a>
+                <a href="/wallet" style="padding:14px 28px;border-radius:12px;font-size:16px;background:rgba(255,255,255,0.05);color:#fff;text-decoration:none;border:1px solid var(--border);"><i class="fas fa-wallet"></i> <span data-i18n="learn.createWallet">Check Wallet</span></a>
+                <a href="/accounts" style="padding:14px 28px;border-radius:12px;font-size:16px;background:rgba(255,255,255,0.05);color:#fff;text-decoration:none;border:1px solid var(--border);"><i class="fas fa-search"></i> Explorer</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function copyCode(btn) {
+            var codeBody = btn.closest('.code-block').querySelector('.code-body');
+            var text = codeBody.textContent.trim();
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function() {
+                    btn.innerHTML = '<i class="fas fa-check"></i>';
+                    setTimeout(function() { btn.innerHTML = '<i class="fas fa-copy"></i>'; }, 2000);
+                });
+            } else {
+                var textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(function() { btn.innerHTML = '<i class="fas fa-copy"></i>'; }, 2000);
+            }
+        }
+    </script>
+    <script src="/static/js/i18n.js"></script>
+</body>
+</html>
