@@ -2,13 +2,13 @@
 
 Mine AlcaCOIN cryptocurrency using Proof of Work (PoW) algorithm.
 
-## Server URL
+## 🔔 Get Server URL
 
-🔔 **Check our Discord server for the latest mining server URL!**
+**Join our Discord to get the mining server URL!**
 
-Server URL is announced automatically when the server is online.
+👉 **Discord:** https://discord.com/invite/Gedunee3
 
-Join Discord: [AlcaCOIN Community](https://discord.gg/your-invite-link)
+Use `!server` command in Discord to see the current mining server URL.
 
 ## Requirements
 
@@ -29,9 +29,11 @@ cd alcacoin
 pip install -r requirements.txt
 ```
 
-### 3. Start Mining
+### 3. Get Server URL
+Join Discord: https://discord.com/invite/Gedunee3
+Type `!server` to get the current mining server URL.
 
-Get the server URL from Discord, then run:
+### 4. Start Mining
 ```bash
 python miner/pow_miner.py --server <SERVER_URL_FROM_DISCORD>
 ```
@@ -140,7 +142,7 @@ Once miner is running:
 
 ## Support
 
-- Website: [AlcaCOIN Official](https://alcacoin.network)
+- Discord: https://discord.com/invite/Gedunee3
 - GitHub Issues: [Report Bug](https://github.com/AlcaCOIN-Blockchain/alcacoin/issues)
 
 ## License
