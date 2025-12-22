@@ -29,6 +29,7 @@ class BlockHeader:
     
     # Validator info
     validator: str = ""           # Validator address
+    validator_name: str = ""      # Validator display name (on-chain registration)
     validator_signature: str = "" # Validator's Dilithium signature
     
     # Shard info
@@ -52,6 +53,7 @@ class BlockHeader:
             'useful_work_proof': self.useful_work_proof,
             'space_time_proof': self.space_time_proof,
             'validator': self.validator,
+            'validator_name': self.validator_name,
             'shard_id': self.shard_id,
             'epoch': self.epoch,
             'difficulty': self.difficulty,
@@ -147,6 +149,7 @@ class Block:
                 'useful_work_proof': self.header.useful_work_proof,
                 'space_time_proof': self.header.space_time_proof,
                 'validator': self.header.validator,
+                'validator_name': self.header.validator_name,
                 'validator_signature': self.header.validator_signature,
                 'shard_id': self.header.shard_id,
                 'epoch': self.header.epoch,
@@ -172,6 +175,7 @@ class Block:
             useful_work_proof=data['header'].get('useful_work_proof', ''),
             space_time_proof=data['header'].get('space_time_proof', ''),
             validator=data['header'].get('validator', ''),
+            validator_name=data['header'].get('validator_name', ''),
             validator_signature=data['header'].get('validator_signature', ''),
             shard_id=data['header'].get('shard_id', 0),
             epoch=data['header'].get('epoch', 0),

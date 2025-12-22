@@ -275,7 +275,7 @@ class Blockchain:
     
     def add_block(self, block: Block) -> tuple[bool, str]:
         """
-        Add a new block to the chain
+        Add a new block to the chain (Bitcoin-style)
         
         Args:
             block: Block to add
@@ -285,10 +285,45 @@ class Blockchain:
         """
         latest = self.get_latest_block()
         
+        # Check if this extends our chain
+        if block.header.height != latest.header.height + 1:
+            # Check if it's a competing chain (reorg needed)
+            if block.header.height > latest.header.height + 1:
+                return False, f"Missing blocks before height {block.header.height}"
+            return False, f"Block height {block.header.height} doesn't extend chain at {latest.header.height}"
+        
+        # Verify previous hash
+        if block.header.previous_hash != latest.block_hash:
+            return False, "Previous hash mismatch"
+        
         # Validate block
         is_valid, error = block.is_valid(latest)
         if not is_valid:
             return False, error
+        
+        # Validate validator name (on-chain registration)
+        if block.header.validator_name:
+            from core.wallet_registry import get_registry
+            registry = get_registry()
+            
+            # Check name format
+            name = block.header.validator_name
+            if len(name) < 3 or len(name) > 20:
+                return False, f"Invalid validator name length: {len(name)}"
+            
+            if not name.replace('_', '').replace('-', '').isalnum():
+                return False, "Invalid validator name format"
+            
+            # Check if name is already taken on-chain by different address
+            if registry.is_name_taken_on_chain(name):
+                existing = None
+                for w in registry.get_all():
+                    if w.name.lower() == name.lower() and w.on_chain:
+                        existing = w
+                        break
+                
+                if existing and existing.address != block.header.validator:
+                    return False, f"Name '{name}' already registered on-chain by {existing.address[:20]}..."
         
         # Process transactions
         for tx in block.transactions:
@@ -300,6 +335,16 @@ class Blockchain:
         block_reward = self.get_block_reward(block.header.height)
         validator = self.get_account(block.header.validator)
         validator.balance += block_reward
+        
+        # Register validator name on-chain if provided
+        if block.header.validator_name:
+            from core.wallet_registry import get_registry
+            registry = get_registry()
+            registry.register_from_block(
+                block.header.validator,
+                block.header.validator_name,
+                block.header.height
+            )
         
         # Update circulating supply
         self.state.circulating_supply += block_reward
@@ -321,9 +366,33 @@ class Blockchain:
         
         return True, ""
     
+    def can_accept_block(self, block: Block) -> tuple[bool, str]:
+        """Check if block can be accepted (for P2P validation)"""
+        # Check height
+        if block.header.height <= self.state.height:
+            return False, "Block height too low"
+        
+        # Check PoW
+        from consensus.pow import ProofOfWork
+        target = ProofOfWork.calculate_target(block.header.difficulty)
+        hash_int = int(block.block_hash[:64], 16)
+        
+        if hash_int >= target:
+            return False, "Invalid proof of work"
+        
+        return True, ""
+    
     def _process_transaction(self, tx: Transaction) -> tuple[bool, str]:
         """Process a transaction and update state"""
+        from .transaction import TransactionType, NAME_CHANGE_FEE
+        
         sender = self.get_account(tx.sender)
+        
+        # Handle NAME_CHANGE transaction
+        if tx.tx_type == TransactionType.NAME_CHANGE:
+            return self._process_name_change(tx)
+        
+        # Regular transfer
         recipient = self.get_account(tx.recipient)
         
         # Check balance
@@ -334,6 +403,60 @@ class Blockchain:
         # Transfer
         sender.balance -= total_cost
         recipient.balance += tx.amount
+        sender.nonce += 1
+        
+        return True, ""
+    
+    def _process_name_change(self, tx: Transaction) -> tuple[bool, str]:
+        """Process a NAME_CHANGE transaction"""
+        from .transaction import NAME_CHANGE_FEE
+        from .wallet_registry import get_registry
+        
+        sender = self.get_account(tx.sender)
+        
+        # Decode new name from tx.data
+        try:
+            new_name = tx.data.decode('utf-8')
+        except:
+            return False, "Invalid name data"
+        
+        # Validate name format
+        if len(new_name) < 3 or len(new_name) > 20:
+            return False, "Name must be 3-20 characters"
+        
+        if not new_name.replace('_', '').replace('-', '').isalnum():
+            return False, "Invalid name format"
+        
+        # Check fee (must be at least NAME_CHANGE_FEE)
+        if tx.fee < NAME_CHANGE_FEE:
+            return False, f"Name change requires {NAME_CHANGE_FEE / 10**8} ALCA fee"
+        
+        # Check balance
+        if sender.balance < tx.fee:
+            return False, "Insufficient balance for name change fee"
+        
+        # Check if wallet is registered
+        registry = get_registry()
+        if not registry.is_registered(tx.sender):
+            return False, "Wallet not registered"
+        
+        # Check if new name is available
+        if not registry.is_name_available(new_name, exclude_address=tx.sender):
+            return False, f"Name '{new_name}' is already taken"
+        
+        # Process the name change
+        success, error = registry.change_name_on_chain(
+            tx.sender, 
+            new_name, 
+            self.state.height + 1
+        )
+        
+        if not success:
+            return False, error
+        
+        # Deduct fee (fee is burned for name changes)
+        sender.balance -= tx.fee
+        self.state.total_burned += tx.fee
         sender.nonce += 1
         
         return True, ""

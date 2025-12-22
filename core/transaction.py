@@ -24,6 +24,12 @@ class TransactionType(IntEnum):
     STAKE = 0x03             # Stake ALCA
     UNSTAKE = 0x04           # Unstake ALCA
     GOVERNANCE = 0x05        # Governance vote
+    NAME_REGISTER = 0x10     # Register wallet name (on-chain)
+    NAME_CHANGE = 0x11       # Change wallet name (requires fee)
+
+
+# Name change fee: 5 ALCA
+NAME_CHANGE_FEE = 5 * 10**8
 
 @dataclass
 class Transaction:
@@ -206,3 +212,41 @@ class TransactionPool:
     def clear(self) -> None:
         """Clear all transactions"""
         self.transactions.clear()
+
+
+def create_name_change_transaction(
+    sender: str,
+    sender_pubkey: bytes,
+    new_name: str,
+    nonce: int,
+    secret_key: bytes = None
+) -> Transaction:
+    """
+    Create a NAME_CHANGE transaction.
+    
+    Args:
+        sender: Sender wallet address
+        sender_pubkey: Sender's public key
+        new_name: New name to set
+        nonce: Account nonce
+        secret_key: Secret key for signing (optional)
+    
+    Returns:
+        Signed NAME_CHANGE transaction
+    """
+    tx = Transaction(
+        version=1,
+        tx_type=TransactionType.NAME_CHANGE,
+        nonce=nonce,
+        sender=sender,
+        sender_pubkey=sender_pubkey,
+        recipient=sender,  # Self-transaction
+        amount=0,
+        fee=NAME_CHANGE_FEE,
+        data=new_name.encode('utf-8')
+    )
+    
+    if secret_key:
+        tx.sign_transaction(secret_key)
+    
+    return tx
