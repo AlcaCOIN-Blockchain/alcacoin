@@ -20,8 +20,8 @@ from core.blockchain import Blockchain
 from core.block import Block, BlockHeader
 from core.transaction import TransactionPool
 from consensus.pow import ProofOfWork, DifficultyAdjuster, PoWMiner
-from ..crypto.hash import sha3_256, sha3_512, merkle_root
-from ..crypto.dilithium import generate_keypair, get_address_from_public_key
+from crypto.hash import sha3_256, sha3_512, merkle_root
+from crypto.dilithium import generate_keypair, get_address_from_public_key
 from config import NetworkConfig
 
 # Default API server URL

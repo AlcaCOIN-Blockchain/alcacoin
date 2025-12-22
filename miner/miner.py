@@ -19,8 +19,8 @@ from core.block import Block, BlockHeader
 from core.transaction import Transaction, TransactionPool
 from consensus.potw import ProofOfTemporalWork, TemporalWorkProof, PoTWValidator
 from consensus.pouw import WorkType
-from ..crypto.hash import sha3_256, sha3_512
-from ..crypto.dilithium import generate_keypair, get_address_from_public_key, sign
+from crypto.hash import sha3_256, sha3_512
+from crypto.dilithium import generate_keypair, get_address_from_public_key, sign
 from config import NetworkConfig
 
 class MinerState(Enum):

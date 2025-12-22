@@ -8,9 +8,10 @@ from typing import Optional, Dict, Any
 from enum import IntEnum
 
 import sys
-sys.path.append('..')
-from ..crypto.hash import sha3_512
-from ..crypto.dilithium import (
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from crypto.hash import sha3_512
+from crypto.dilithium import (
     DilithiumSignature, sign, verify, 
     get_address_from_public_key
 )

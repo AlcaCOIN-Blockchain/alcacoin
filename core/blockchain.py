@@ -4,12 +4,15 @@ Main blockchain management and state
 """
 import time
 import json
+import sys
+import os
 from typing import Optional, List, Dict, Any
 from dataclasses import dataclass, field
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from .block import Block, BlockHeader
 from .transaction import Transaction, TransactionPool
-from ..crypto.hash import sha3_512
+from crypto.hash import sha3_512
 from config import NetworkConfig
 
 @dataclass

@@ -7,8 +7,9 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Dict, Any
 
 import sys
-sys.path.append('..')
-from ..crypto.hash import sha3_512, merkle_root
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from crypto.hash import sha3_512, merkle_root
 from .transaction import Transaction
 
 @dataclass

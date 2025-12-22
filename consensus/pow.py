@@ -5,9 +5,13 @@ Pure PoW mining with dynamic difficulty adjustment
 import time
 import struct
 import threading
+import sys
+import os
 from dataclasses import dataclass
 from typing import Optional, Tuple
-from ..crypto.hash import sha3_256
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from crypto.hash import sha3_256
 
 # Difficulty adjustment parameters
 TARGET_BLOCK_TIME = 60          # Target: 1 block per 60 seconds

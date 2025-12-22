@@ -10,13 +10,13 @@ from typing import Optional, List, Dict, Any
 from datetime import datetime
 
 import sys
-sys.path.append('..')
-from ..crypto.dilithium import (
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from crypto.dilithium import (
     DilithiumKeyPair, generate_keypair, sign, verify,
     get_address_from_public_key, SECRET_KEY_SIZE, PUBLIC_KEY_SIZE
 )
-from ..crypto.kyber import KyberKeyPair, generate_keypair as kyber_keygen
-from ..crypto.hash import sha3_256, sha3_512
+from crypto.kyber import KyberKeyPair, generate_keypair as kyber_keygen
+from crypto.hash import sha3_256, sha3_512
 from core.transaction import Transaction, TransactionType
 
 @dataclass
